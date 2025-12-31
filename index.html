@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرياتنا</title>
+    <style>
+        :root {
+            --primary-color: #ff4d94;
+            --secondary-color: #ff85b3;
+            --bg-color: #fff0f6;
+            --card-color: #ffffff;
+            --text-color: #333;
+            --light-text: #666;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            max-width: 100%;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل العلوي */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-icons span {
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        /* صفحة تسجيل الدخول */
+        #login {
+            display: block;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .login-title {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: var(--light-text);
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .login-form input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* المحتوى الرئيسي */
+        #main {
+            display: none;
+        }
+
+        /* قسم البطاقات */
+        .card {
+            background-color: var(--card-color);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .post-content {
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        /* عرض الوسائط الفردية */
+        .media-container {
+            margin: 15px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .single-photo {
+            width: 100%;
+            height: 60vh;
+            object-fit: contain;
+            background-color: #f8f8f8;
+            display: block;
+        }
+
+        .single-video {
+            width: 100%;
+            height: 60vh;
+            background-color: #000;
+            display: block;
+        }
+
+        .media-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .media-counter {
+            font-size: 0.9em;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 80%;
+            height: 4px;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .progress-text {
+            margin: 0 10px;
+            font-size: 0.9em;
+            color: var(--light-text);
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            background-color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:disabled:hover {
+            background-color: white;
+            color: inherit;
+        }
+
+        /* عنوان الأقسام */
+        .section-title {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 30px 15px 15px;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--light-text);
+            font-size: 0.9em;
+            margin-top: 30px;
+        }
+
+        /* مودال الصور */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* القلوب المتساقطة */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-color);
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* تأثيرات للهواتف */
+        @media (max-width: 768px) {
+            .single-photo, .single-video {
+                height: 50vh;
+            }
+            
+            .nav-btn {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (min-width: 769px) {
+            body {
+                max-width: 500px;
+                margin: 0 auto;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- القلوب المتساقطة -->
+    <div class="hearts" id="heartsContainer"></div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login">
+        <div class="login-container">
+            <h1 class="login-title">ذكرياتنا</h1>
+            <p class="login-subtitle">ادخل كلمة السر علشان تبدأ حكاية حب ❤️</p>
+            
+            <form class="login-form" id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="login-btn">افتح الحكاية</button>
+            </form>
+            
+            <div class="progress-container" style="margin-top: 30px;">
+                <div class="progress-text">8/8</div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div id="main">
+        <!-- شريط العنوان -->
+        <div class="header">
+            <h1>ذكرياتنا</h1>
+            <div class="header-icons">
+                <span>🔍</span>
+                <span>❤️</span>
+            </div>
+        </div>
+        
+        <!-- قسم الرسالة -->
+        <div class="card" id="messageSection">
+            <div class="card-header">
+                <div class="card-title">قلب بودي ❤️</div>
+            </div>
+            
+            <div class="post-content">
+                <p>بنتي حبيبتي ونور عيوني وأغلى وأجمل ما ليا في الكون كله. أجمل ما رات عيوني وأحن وأحلى واحدة في الكون كله. ربنا يخليكي ليا يا نور عيون بابا وميحرمنيش منك أبدًا وتفضلي معايا وأكون جنبك وسندك وظهرك في أي حاجة يا أم يونس.</p>
+                
+                <p>أنا عمري ما حبيت حد قدك ولا هلاقي حد أحبه قدك. أنا اللي حسيتو معاكي مش حاجة عادية. انت من يوم ما دخلتي حياتي وانت أعظم حاجة مرت عليا في حياتي.</p>
+                
+                <p>أنا بحبك موت وبحبك أكتر من نفسي وبعشقك. ربنا ميحرمنيش منك أبدًا. ينور عيوني وانتي. وبجد بتمنى تفضلي معايا طول العمر ومتبعديش عني أبدًا يا شهودتي ❤️ وبجد بحبك موت موت موت وربنا يديمك ليا يا أغلى ما ليا.</p>
+                
+                <p>❤️ وبجد مهما حصل بينا من مشاكل وخناق هتفضلي انت الأولى والأخيرة يا بنتي ويا أختي ويا صحبتي ويا أغلى ما ليا. ربنا يوفقك في حياتك وأشوفك أحلى وأجمل مستشارة في الدنيا. ومهما أقابل وأشوف عمري ما هشوف زيك ينور عيني 👀❤️</p>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <audio controls style="width: 100%;">
+                    <source src="انسلن لقي نفسه.mp3" type="audio/mpeg">
+                    متصفحك لا يدعم الصوت ده.
+                </audio>
+            </div>
+        </div>
+        
+        <!-- البطاقة الأولى -->
+        
+        
+        <!-- قسم الصور -->
+        <div class="section-title">ذكرياتنا سوا</div>
+        
+        <!-- عرض الصورة الفردية -->
+        <div class="media-container" id="photoContainer">
+            <img class="single-photo" id="currentPhoto" src="" alt="صورة الذكريات">
+            <div class="media-info">
+                <div class="media-counter" id="photoCounter">1/14</div>
+                <div class="progress-container">
+                    <div class="progress-text" id="photoProgressText">1/14</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="photoProgressFill" style="width: 7%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أزرار التنقل بين الصور -->
+        <div class="nav-buttons" id="photoNavButtons">
+            <button class="nav-btn" id="prevPhotoBtn" onclick="prevPhoto()">السابق</button>
+            <button class="nav-btn" onclick="goBackToMemories()">رجوع للكلام</button>
+            <button class="nav-btn" id="nextPhotoBtn" onclick="nextPhoto()">التالي</button>
+        </div>
+
+
+       
+
+        
+        <!-- قسم الفيديوهات -->
+        <div class="section-title">فيديوهاتنا</div>
+        
+        <!-- عرض الفيديو الفردي -->
+        <div class="media-container" id="videoContainer">
+            <video class="single-video" id="currentVideo" controls>
+                <source src="" type="video/mp4">
+                متصفحك لا يدعم الفيديو ده.
+            </video>
+            <div class="media-info">
+                <div class="media-counter" id="videoCounter">1/10</div>
+                <div class="progress-container">
+                    <div class="progress-text" id="videoProgressText">1/10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="videoProgressFill" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أزرار التنقل بين الفيديوهات -->
+        <div class="nav-buttons" id="videoNavButtons">
+            <button class="nav-btn" id="prevVideoBtn" onclick="prevVideo()">السابق</button>
+            <button class="nav-btn" onclick="goBackToMemories()">رجوع للكلام</button>
+            <button class="nav-btn" id="nextVideoBtn" onclick="nextVideo()">التالي</button>
+        </div>
+
+         <div class="card">
+            <div class="card-header">
+                <div class="card-title">  شهودتيي ❤️❤️❤️</div>
+            </div>
+            
+            <div class="post-content">
+               <h3> من أول لحظة شفتك فيها وأنا حسيت إن في حاجة حلوة حسيت إن قلبي لقى اللي كان يبدور عليه من زمان 😊</h3>
+                <dev>
+                    <h2> Stay with me in 2026 and for all the years of our lives
+                         ❤️❤️❤️</h2>
+                </dev> 
+            </div>
+        </div>
+        
+        <!-- الفوتر -->
+        <footer>
+            <p>لسه في حكايات كثير...</p>
+            <p>❤️ قلب بابا ❤️</p>
+        </footer>
+    </div>
+
+    <!-- مودال الصور -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // بيانات تسجيل الدخول
+        const validUsername = "2026";
+        const validPassword = "1082024";
+        
+        // قائمة الصور من الكود الأصلي
+        const photos = [
+            '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', 
+            '7.jpg', '8.jpg', '9.jpg', '10.jpg', '11.jpg', '12.jpg', 
+            '22.jpg', '122.jpg'
+        ];
+        
+        // قائمة الفيديوهات من الكود الأصلي
+        const videos = [
+            '1.mp4', '2.mp4', '3.mp4', '5.mp4', '6.mp4', 
+            '7.mp4', '8.mp4', '9.mp4', '10.mp4'
+        ];
+        
+        // المتغيرات العامة
+        let currentPhotoIndex = 0;
+        let currentVideoIndex = 0;
+        
+        // إنشاء القلوب المتساقطة
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartIcons = ['❤️', '💖', '💗', '💓', '💕'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === validUsername && password === validPassword) {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('main').style.display = 'block';
+                // تحميل أول صورة بعد تسجيل الدخول
+                loadPhoto(currentPhotoIndex);
+                // تحميل أول فيديو بعد تسجيل الدخول
+                loadVideo(currentVideoIndex);
+            } else {
+                alert('نسيتي تاريخنا ولا إيه يا شهودتي؟');
+            }
+        });
+        
+        // تحميل الصورة الحالية
+        function loadPhoto(index) {
+            const photoElement = document.getElementById('currentPhoto');
+            const counterElement = document.getElementById('photoCounter');
+            const progressText = document.getElementById('photoProgressText');
+            const progressFill = document.getElementById('photoProgressFill');
+            
+            // تحديث الصورة
+            photoElement.src = photos[index];
+            photoElement.alt = `صورة ${index + 1}`;
+            
+            // تحديث العداد
+            const currentNumber = index + 1;
+            const total = photos.length;
+            counterElement.textContent = `${currentNumber}/${total}`;
+            progressText.textContent = `${currentNumber}/${total}`;
+            
+            // تحديث شريط التقدم
+            const progressPercent = (currentNumber / total) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+            
+            // تحديث حالة أزرار الصور
+            updatePhotoNavigationButtons();
+            
+            // في حالة عدم وجود الصورة، نعرض صورة بديلة
+            photoElement.onerror = function() {
+                this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="%23f0f0f0"/><text x="200" y="200" font-family="Arial" font-size="24" fill="%23aaa" text-anchor="middle" dominant-baseline="middle">صورة الذكريات ' + (index + 1) + '</text></svg>';
+            };
+        }
+        
+        // تحميل الفيديو الحالي
+        function loadVideo(index) {
+            const videoElement = document.getElementById('currentVideo');
+            const counterElement = document.getElementById('videoCounter');
+            const progressText = document.getElementById('videoProgressText');
+            const progressFill = document.getElementById('videoProgressFill');
+            
+            // تحديث الفيديو
+            videoElement.src = videos[index];
+            
+            // تحديث العداد
+            const currentNumber = index + 1;
+            const total = videos.length;
+            counterElement.textContent = `${currentNumber}/${total}`;
+            progressText.textContent = `${currentNumber}/${total}`;
+            
+            // تحديث شريط التقدم
+            const progressPercent = (currentNumber / total) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+            
+            // تحديث حالة أزرار الفيديوهات
+            updateVideoNavigationButtons();
+        }
+        
+        // تحديث حالة أزرار الصور
+        function updatePhotoNavigationButtons() {
+            const prevBtn = document.getElementById('prevPhotoBtn');
+            const nextBtn = document.getElementById('nextPhotoBtn');
+            
+            prevBtn.disabled = currentPhotoIndex === 0;
+            nextBtn.disabled = currentPhotoIndex === photos.length - 1;
+        }
+        
+        // تحديث حالة أزرار الفيديوهات
+        function updateVideoNavigationButtons() {
+            const prevBtn = document.getElementById('prevVideoBtn');
+            const nextBtn = document.getElementById('nextVideoBtn');
+            
+            prevBtn.disabled = currentVideoIndex === 0;
+            nextBtn.disabled = currentVideoIndex === videos.length - 1;
+        }
+        
+        // الصور التالية
+        function nextPhoto() {
+            if (currentPhotoIndex < photos.length - 1) {
+                currentPhotoIndex++;
+                loadPhoto(currentPhotoIndex);
+            }
+        }
+        
+        // الصور السابقة
+        function prevPhoto() {
+            if (currentPhotoIndex > 0) {
+                currentPhotoIndex--;
+                loadPhoto(currentPhotoIndex);
+            }
+        }
+        
+        // الفيديوهات التالية
+        function nextVideo() {
+            if (currentVideoIndex < videos.length - 1) {
+                currentVideoIndex++;
+                loadVideo(currentVideoIndex);
+            }
+        }
+        
+        // الفيديوهات السابقة
+        function prevVideo() {
+            if (currentVideoIndex > 0) {
+                currentVideoIndex--;
+                loadVideo(currentVideoIndex);
+            }
+        }
+        
+        // العودة إلى قسم الرسالة
+        function goBackToMemories() {
+            document.getElementById('messageSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // فتح وإغلاق المودال
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'flex';
+            modalImg.src = src;
+        }
+        
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+        
+        // فتح الصورة الحالية في المودال
+        document.getElementById('currentPhoto').addEventListener('click', function() {
+            openModal(photos[currentPhotoIndex]);
+        });
+        
+        // إغلاق المودال بالضغط خارج الصورة
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // إضافة إمكانية التنقل بالسهمين الأيمن والأيسر للصور
+        document.addEventListener('keydown', function(event) {
+            if (document.getElementById('main').style.display === 'block') {
+                // للصور
+                if (event.key === 'ArrowRight' || event.key === 'Right') {
+                    prevPhoto(); // لأن اتجاه RTL
+                } else if (event.key === 'ArrowLeft' || event.key === 'Left') {
+                    nextPhoto(); // لأن اتجاه RTL
+                }
+                
+                // للفيديوهات (يمكن إضافة اختصار آخر إذا رغبت)
+            }
+        });
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+        });
+    </script>
+</body>
+</html>
